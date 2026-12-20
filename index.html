@@ -11,9 +11,10 @@
 box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
 @media not all{:root:not([data-theme="light"]){--bg:#17122b;--m1:#30225a;--m2:#4a2450;--m3:#2a2050;--paper:#272043;--ink:#f1eaff;--soft:#c3b4ee;--lav:#7d63c9;--lav2:#6a50b8;--lav3:#b79cff;--pink:#a0559f;--hl:#e4d8ff;--stk:#3a2d68;--star:#ffd45e;--line:#3a2f63;--cloud:#2e2552;--shadow:rgba(0,0,0,.55)}}
 :root[data-never]{--bg:#17122b;--m1:#30225a;--m2:#4a2450;--m3:#2a2050;--paper:#272043;--ink:#f1eaff;--soft:#c3b4ee;--lav:#7d63c9;--lav2:#6a50b8;--lav3:#b79cff;--pink:#a0559f;--hl:#e4d8ff;--stk:#3a2d68;--star:#ffd45e;--line:#3a2f63;--cloud:#2e2552;--shadow:rgba(0,0,0,.55)}
-*,*::before,*::after{box-sizing:border-box}
+*,*::before,*::after{box-sizing:border-box;-webkit-tap-highlight-color:transparent;user-select:none;-webkit-user-select:none}
 html{scroll-padding-top:env(safe-area-inset-top,0px)}
-body{margin:0;min-height:100vh;background:var(--bg);color:var(--ink);font-family:"Mali","Noto Sans Thai",sans-serif;overflow-x:hidden}
+body{margin:0;min-height:100vh;background:var(--bg);color:var(--ink);font-family:"Mali","Noto Sans Thai",sans-serif;overflow-x:hidden;-webkit-touch-callout:none}
+button,a,input,textarea,select{outline:none}
 .bg{position:fixed;inset:0;z-index:0;pointer-events:none;overflow:hidden;background:radial-gradient(60% 40% at 12% 8%,var(--m1),transparent 70%),radial-gradient(50% 40% at 92% 30%,var(--m2),transparent 70%),radial-gradient(70% 50% at 50% 105%,var(--m3),transparent 70%)}
 .cloud{position:absolute;width:110px;height:34px;background:var(--cloud);border-radius:40px;opacity:.85;animation:slide 40s linear infinite}
 .cloud::before,.cloud::after{content:"";position:absolute;background:var(--cloud);border-radius:50%}
@@ -27,7 +28,6 @@ body{margin:0;min-height:100vh;background:var(--bg);color:var(--ink);font-family
 .env{--w:min(78vw,310px);position:relative;width:var(--w);height:calc(var(--w)*.68);margin:110px auto 0;cursor:pointer;border:0;background:none;padding:0;display:block;filter:drop-shadow(0 16px 16px var(--shadow));animation:wig 2.6s ease-in-out infinite}
 .env.open{animation:none}
 @keyframes wig{0%,100%{transform:rotate(-2.5deg) translateY(0)}50%{transform:rotate(2.5deg) translateY(-9px)}}
-.env:focus-visible{outline:3px solid var(--lav3);outline-offset:12px;border-radius:14px}
 .bubble{position:absolute;left:50%;top:-74px;transform:translateX(-50%);background:var(--paper);color:var(--ink);font-size:1.05rem;padding:8px 18px;border-radius:99px;white-space:nowrap;box-shadow:0 6px 14px var(--shadow);transition:opacity .3s}
 .bubble::after{content:"";position:absolute;left:50%;bottom:-8px;margin-left:-8px;border:8px solid transparent;border-top-color:var(--paper);border-bottom:0}
 .open .bubble{opacity:0}
@@ -76,8 +76,8 @@ h2{font-family:"Itim","Mali",sans-serif;font-weight:400;font-size:1.9rem;margin:
 .pol::before{content:"";position:absolute;top:-11px;left:50%;width:58px;height:22px;margin-left:-29px;background:var(--lav);opacity:.9;transform:rotate(-4deg);border-radius:3px}
 .pol:nth-child(odd){transform:rotate(-3deg)}.pol:nth-child(even){transform:rotate(3deg)}
 .ph{aspect-ratio:1;background:var(--m1);border-radius:4px;display:grid;place-items:center;font-size:.9rem;color:var(--soft);overflow:hidden}
-.ph img{width:100%;height:100%;object-fit:cover;display:block}
-.pol figcaption{margin-top:10px;font-size:.9rem;color:var(--soft)}
+.ph img{width:100%;height:100%;object-fit:cover;display:block;pointer-events:none}
+.pol figcaption{margin-top:10px;font-size:1.05rem;color:var(--soft)}
 .wish{position:relative;display:flex;align-items:center;gap:16px;text-align:left;background:var(--paper);border-radius:22px;padding:16px 20px;margin:0 0 18px;box-shadow:0 10px 20px var(--shadow)}
 .wish:nth-child(odd){transform:rotate(-1.2deg)}.wish:nth-child(even){transform:rotate(1.2deg)}
 .wish em{flex:none;width:58px;height:58px;border-radius:50%;display:grid;place-items:center;font-style:normal;font-size:1.9rem;background:var(--m1)}
@@ -85,7 +85,6 @@ h2{font-family:"Itim","Mali",sans-serif;font-weight:400;font-size:1.9rem;margin:
 .wish b{display:block;font-size:1.12rem}
 .wish span{color:var(--soft);font-size:.95rem}
 .cake{border:0;background:none;font:inherit;color:inherit;cursor:pointer;padding:6px;width:min(100%,300px)}
-.cake:focus-visible{outline:3px solid var(--lav3);border-radius:20px}
 .cake svg{width:100%;height:auto;overflow:visible}
 .fl{transform-box:fill-box;transform-origin:50% 100%;animation:flick .7s ease-in-out infinite alternate;transition:opacity .25s}
 .fl:nth-of-type(2){animation-delay:.2s}
@@ -100,7 +99,6 @@ h2{font-family:"Itim","Mali",sans-serif;font-weight:400;font-size:1.9rem;margin:
 .hug::after{content:"";position:absolute;top:0;left:-60%;width:40%;height:100%;background:rgba(255,255,255,.4);transform:skewX(-20deg);animation:shine 3s ease-in-out infinite}
 @keyframes shine{0%,60%{left:-60%}100%{left:130%}}
 .hug:active{transform:scale(.92)}
-.hug:focus-visible,.again:focus-visible{outline:3px solid var(--ink);outline-offset:3px}
 .count{margin:16px 0 0;color:var(--soft)}
 .again{display:block;margin:28px auto 0;border:2px solid var(--lav2);background:var(--paper);color:var(--ink);font:inherit;padding:8px 22px;border-radius:99px;cursor:pointer}
 .rv{opacity:0;transform:translateY(24px) scale(.92)}
@@ -192,7 +190,6 @@ h2{font-size:1.75rem;text-shadow:0 0 14px rgba(180,150,255,.55)}
 .gwin2 .big{font-size:3.4rem;animation:beat 1.2s ease-in-out infinite}
 @keyframes fadein{from{opacity:0}}
 .cake2{justify-self:center;border:0;background:none;padding:0;cursor:pointer;width:min(92%,320px)}
-.cake2:focus-visible{outline:3px solid var(--lav3);border-radius:20px}
 .cake2 svg{display:block;width:100%;height:auto;overflow:visible;filter:drop-shadow(0 0 18px rgba(180,150,255,.5))}
 .cake2.done svg{filter:drop-shadow(0 0 26px rgba(255,210,120,.85))}
 .fm{transform-box:fill-box;transform-origin:50% 100%;transition:opacity .3s,transform .3s}
@@ -287,10 +284,10 @@ h2{font-size:1.75rem;text-shadow:0 0 14px rgba(180,150,255,.55)}
     <section>
       <h2 class="rv">ภาพความทรงจำ</h2>
       <div class="photos">
-        <figure class="pol rv" style="--d:.05s"><div class="ph"><img src="10812.jpg" alt="ภาพความทรงจำที่ 1"></div><figcaption>คำบรรยายสั้นๆ 🤍💜</figcaption></figure>
-        <figure class="pol rv" style="--d:.2s"><div class="ph"><img src="10811.jpg" alt="ภาพความทรงจำที่ 2"></div><figcaption>คำบรรยายสั้นๆ 🤍💜</figcaption></figure>
-        <figure class="pol rv" style="--d:.35s"><div class="ph"><img src="10810.jpg" alt="ภาพความทรงจำที่ 3"></div><figcaption>คำบรรยายสั้นๆ 🤍💜</figcaption></figure>
-        <figure class="pol rv" style="--d:.5s"><div class="ph"><img src="10809.jpg" alt="ภาพความทรงจำที่ 4"></div><figcaption>คำบรรยายสั้นๆ 🤍💜</figcaption></figure>
+        <figure class="pol rv" style="--d:.05s"><div class="ph"><canvas id="ph1" width="320" height="320"></canvas></div><figcaption>🤍💜</figcaption></figure>
+        <figure class="pol rv" style="--d:.2s"><div class="ph"><canvas id="ph2" width="320" height="320"></canvas></div><figcaption>🤍💜</figcaption></figure>
+        <figure class="pol rv" style="--d:.35s"><div class="ph"><canvas id="ph3" width="320" height="320"></canvas></div><figcaption>🤍💜</figcaption></figure>
+        <figure class="pol rv" style="--d:.5s"><div class="ph"><canvas id="ph4" width="320" height="320"></canvas></div><figcaption>🤍💜</figcaption></figure>
       </div>
     </section>
 
@@ -660,6 +657,34 @@ h2{font-size:1.75rem;text-shadow:0 0 14px rgba(180,150,255,.55)}
   }
   rl.addEventListener('click',resetCake);
   G('again').addEventListener('click',function(){resetCake();resetGame()});
+
+  /* draw embedded memory illustrations */
+  function drawCard(id, style){
+    var cv=G(id);if(!cv||!cv.getContext)return;
+    var ctx=cv.getContext('2d'),w=cv.width,h=cv.height;
+    ctx.clearRect(0,0,w,h);
+    var g=ctx.createLinearGradient(0,0,w,h);
+    if(style===1){g.addColorStop(0,'#fff3f8');g.addColorStop(1,'#ebe2ff')}
+    else if(style===2){g.addColorStop(0,'#f7efff');g.addColorStop(1,'#ffdff0')}
+    else if(style===3){g.addColorStop(0,'#eef6ff');g.addColorStop(1,'#ede2ff')}
+    else{g.addColorStop(0,'#fff7eb');g.addColorStop(1,'#f2e7ff')}
+    ctx.fillStyle=g;ctx.fillRect(0,0,w,h);
+    ctx.fillStyle='#ffffff';
+    ctx.beginPath();ctx.arc(115,132,36,0,Math.PI*2);ctx.fill();
+    ctx.beginPath();ctx.arc(215,112,44,0,Math.PI*2);ctx.fill();
+    ctx.fillStyle='#d8c7ff';
+    ctx.beginPath();ctx.arc(115,126,28,0,Math.PI*2);ctx.fill();
+    ctx.beginPath();ctx.arc(215,104,34,0,Math.PI*2);ctx.fill();
+    ctx.fillStyle='#4b3a78';
+    ctx.beginPath();ctx.arc(106,126,3.5,0,Math.PI*2);ctx.arc(124,126,3.5,0,Math.PI*2);ctx.fill();
+    ctx.beginPath();ctx.arc(205,104,4,0,Math.PI*2);ctx.arc(225,104,4,0,Math.PI*2);ctx.fill();
+    ctx.strokeStyle='#4b3a78';ctx.lineWidth=3;ctx.lineCap='round';
+    ctx.beginPath();ctx.arc(115,131,6,0.15*Math.PI,0.85*Math.PI);ctx.stroke();
+    ctx.beginPath();ctx.arc(215,110,8,0.15*Math.PI,0.85*Math.PI);ctx.stroke();
+    ctx.fillStyle='#f48cc3';
+    ctx.beginPath();ctx.arc(165,195,24,0,Math.PI*2);ctx.fill();
+  }
+  drawCard('ph1',1);drawCard('ph2',2);drawCard('ph3',3);drawCard('ph4',4);
 })();
 </script>
 </body>
